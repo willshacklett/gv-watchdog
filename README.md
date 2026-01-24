@@ -49,7 +49,7 @@ The pipeline below demonstrates:
 
 This proves GV can deterministically **halt or allow deployment** based on system health.
 
-![Live GV Watchdog enforcement proof](https://private-user-images.githubusercontent.com/234994532/540143049-53dc6dd2-f07a-4bfc-ba73-1efa4bea095c.png)
+![Live GV Watchdog enforcement proof](actions-proof.png)
 
 ---
 
