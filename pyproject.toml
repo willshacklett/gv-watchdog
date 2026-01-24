@@ -1,0 +1,20 @@
+```toml
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gv-watchdog"
+version = "0.1.0"
+description = "GV Watchdog - daily survivability / irreversibility monitor"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Will Shacklett" }]
+dependencies = []
+
+[project.scripts]
+gv-watchdog = "gv_watchdog.cli:main"
+
+[tool.setuptools]
+packages = ["gv_watchdog"]
