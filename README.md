@@ -31,3 +31,14 @@ The output is machine-readable **JSON**, suitable for:
 
 ```bash
 pip install git+https://github.com/willshacklett/gv-watchdog.git
+
+---
+
+## Live enforcement demo (proof)
+
+Want to see GV Watchdog **halt CI when risk is detected** — then **pass once enforcement is restored**?
+
+- Live demo repo: https://github.com/willshacklett/gv-live-demo
+- Actions proof (fail → restore → pass):
+
+![GV Watchdog CI enforcement proof](https://raw.githubusercontent.com/willshacklett/gv-live-demo/main/docs/actions-proof.png)
