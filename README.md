@@ -1,6 +1,6 @@
-# GV Watchdog
-
 [![GV Watchdog](https://github.com/willshacklett/gv-watchdog/actions/workflows/gv-watchdog.yml/badge.svg)](https://github.com/willshacklett/gv-watchdog/actions/workflows/gv-watchdog.yml)
+
+# GV Watchdog
 
 GV Watchdog is a lightweight, CI-native command-line tool for detecting **survivability drift**, **recovery margin loss**, and **irreversibility risk** in evolving systems.
 
