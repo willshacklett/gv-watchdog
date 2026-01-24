@@ -8,6 +8,7 @@ on:
 jobs:
   gv-check:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -21,5 +22,5 @@ jobs:
           python -m pip install --upgrade pip
           pip install .
 
-      - name: Run gv-watchdog
+      - name: Run GV Watchdog
         run: gv-watchdog
