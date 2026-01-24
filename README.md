@@ -1,7 +1,33 @@
-# gv-watchdog
+# GV Watchdog
 
-GV Watchdog is a lightweight CLI tool for monitoring survivability drift and irreversibility risk.
+![GV Watchdog](https://github.com/willshacklett/gv-watchdog/actions/workflows/gv-watchdog.yml/badge.svg)
 
-## Usage
+**GV Watchdog** is a lightweight, CI-native command-line tool for detecting
+**survivability drift, recovery margin loss, and irreversibility risk**
+in evolving systems.
+
+It is designed to run inside **GitHub Actions**, **CI pipelines**, or locally
+as a fast signal — not a dashboard.
+
+---
+
+## What It Does
+
+GV Watchdog evaluates system metrics over time and emits a **constraint-aware status report**:
+
+- Alignment decay
+- Recovery margin erosion
+- Variance acceleration
+- Irreversibility risk flags
+
+The output is machine-readable **JSON**, suitable for:
+- CI enforcement
+- Automated governance
+- System safety audits
+
+---
+
+## Installation
+
 ```bash
-gv-watchdog
+pip install git+https://github.com/willshacklett/gv-watchdog.git
