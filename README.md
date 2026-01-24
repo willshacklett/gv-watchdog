@@ -36,6 +36,19 @@ It focuses on **trend integrity**, not point-in-time correctness.
 
 ---
 
+## Live Enforcement Proof (GitHub Actions)
+
+GV Watchdog is enforced directly in CI.
+
+This live demo shows:
+
+- ❌ An intentional failure when GV detects risk
+- ✅ A successful run after restoring enforcement logic
+
+**Live demo repo:** https://github.com/willshacklett/gv-live-demo
+
+---
+
 ## Usage
 
 ### Local
