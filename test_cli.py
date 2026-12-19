@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 
+from test_evidence import Fixture
+
 
 class WatchdogTests(unittest.TestCase):
     def check(self, args, status, code):
@@ -21,7 +23,7 @@ class WatchdogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "actual counts.json"
             for value, status, code in [
-                (0, "OK", 0), (1, "FAIL", 1), (2**64, "FAIL", 1),
+                (0, "UNKNOWN", 2), (1, "FAIL", 1), (2**64, "FAIL", 1),
                 (True, "UNKNOWN", 2), (False, "UNKNOWN", 2),
                 (-1, "UNKNOWN", 2), (0.0, "UNKNOWN", 2),
                 (None, "UNKNOWN", 2), ("0", "UNKNOWN", 2),
@@ -50,3 +52,14 @@ class WatchdogTests(unittest.TestCase):
             path = Path(d) / "metrics"
             path.write_text('{"status":"OK","verdict":"PASS","post_stop_commits":1}')
             self.check([str(path)], "FAIL", 1)
+
+    def test_verified_cli(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fixture = Fixture(folder)
+            paths = [str(fixture.report), str(fixture.state)]
+            fixture.write(fixture.pair())
+            self.check(paths, "OK", 0)
+            self.check(paths, "UNKNOWN", 2)
+            fixture.issue()
+            fixture.write(fixture.pair(outcomes={"a": 11, "b": 3}))
+            self.check(paths, "FAIL", 1)
