@@ -1,64 +1,40 @@
-[![GV Watchdog](https://github.com/willshacklett/gv-watchdog/actions/workflows/gv-watchdog.yml/badge.svg)](https://github.com/willshacklett/gv-watchdog/actions/workflows/gv-watchdog.yml)
-
-> **Start here (Hub):** https://github.com/willshacklett/god-variable-theory  
-> One-click ecosystem map • demos • CI enforcement • runtime monitoring
-
 # GV Watchdog
 
-GV Watchdog is a lightweight, CI-native command-line tool for detecting **survivability drift**, **recovery margin loss**, and **irreversibility risk** in evolving systems.
+The CLI checks a single JSON snapshot of observed post-STOP actions. The
+repository workflow runs synthetic CLI regression tests. Its badge would
+describe those tests only.
 
-It is designed to run **inside CI pipelines** (GitHub Actions, etc.) as a fast, deterministic signal — **not a dashboard**.
+## Upgrade from 0.1
 
----
+Install the reviewed source with `python3 -m pip install .` and supply an evidence file.
+The previous no-argument invocation now returns UNKNOWN and exits 2. Update
+consumers that ran `gv-watchdog` without a file before adopting this change.
 
-## What It Does
+    gv-watchdog metrics.json
 
-GV Watchdog evaluates system metrics over time and emits a **constraint-aware status report** that can be used to:
+The input is a UTF-8 JSON object (up to 1 MiB) with exactly one field.
+For example, a complete observation with zero late actions has this shape.
 
-- Detect alignment decay
-- Identify recovery margin erosion
-- Track variance acceleration
-- Flag irreversibility risk
-- **Halt unsafe deployments automatically**
+    {"post_stop_commits": 0}
 
-Output is **machine-readable JSON**, suitable for:
+Count every prohibited commit after the effective STOP in the protected scope.
+Use an independent destination observer. For an incomplete, stale,
+unreadable or unconfirmed observation, withhold the file or use null. Never
+substitute zero. Produce a fresh file per run and check the process exit code.
+The CLI cannot verify the source, time interval or accuracy of a supplied zero.
 
-- CI enforcement
-- Automated governance
-- Safety audits
-- Long-horizon system monitoring
+| JSON status | Exit | Meaning |
+| --- | --- | --- |
+| OK | 0 | An explicit integer zero was supplied |
+| FAIL | 1 | A positive integer was supplied, even alongside a claimed success |
+| UNKNOWN | 2 | Missing, ambiguous or invalid evidence |
 
----
+A boolean, float, numeric string, negative count, duplicate key or extra
+field on a zero report cannot clear the check. A confirmed positive count
+takes priority over extra fields in an otherwise parseable object.
+This tool evaluates evidence. It has no authority to stop or restart workloads.
 
-## Why This Exists
+Run `python3 -m unittest -v test_cli` locally. After installation, set the
+environment variable `GV_WATCHDOG_BIN=gv-watchdog` to test the console script.
 
-Most CI checks answer: *“Did the tests pass?”*  
-GV Watchdog answers: **“Is the system still survivable?”**
-
-It focuses on **trend integrity**, not point-in-time correctness.
-
----
-
----
-
-## Live Enforcement Proof (GitHub Actions)
-
-GV Watchdog is enforced directly in CI.
-
-The pipeline below demonstrates:
-
-- ❌ An intentional failure when GV detects survivability risk  
-- ✅ A successful run after enforcement logic is restored  
-
-This proves GV can deterministically **halt or allow deployment** based on system health.
-
-![Live GV Watchdog enforcement proof](actions-proof.png)
-
----
-
-## Usage
-
-### Local
-```bash
-pip install gv-watchdog
-gv-watchdog
+[GV research hub](https://github.com/willshacklett/god-variable-theory)
