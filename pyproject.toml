@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gv-watchdog"
-version = "0.1.0"
-description = "GV Watchdog - survivability and irreversibility monitor"
+version = "0.2.0"
+description = "GV Watchdog - validate reported post-STOP action counts"
 readme = "README.md"
 requires-python = ">=3.9"
 
