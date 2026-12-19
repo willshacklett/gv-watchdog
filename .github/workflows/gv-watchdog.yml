@@ -1,28 +1,23 @@
-name: GV Watchdog
-
+name: GV Watchdog contract tests
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
   gv-check:
+    name: Installed CLI regression tests (synthetic evidence)
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Install GV Watchdog
-        run: |
-          python -m pip install --upgrade pip
-          pip install .
-
-      - name: Run GV Watchdog
-        run: gv-watchdog
+      - run: python -m pip install .
+      - run: python -m unittest -v test_cli
+        env:
+          GV_WATCHDOG_BIN: gv-watchdog
